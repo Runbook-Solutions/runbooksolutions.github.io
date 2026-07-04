@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
 import Prices from '~/components/widgets/Pricing.astro';
 import Features3 from '~/components/widgets/Features3.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
@@ -12,6 +11,10 @@ const stepCardClasses =
   'w-full md:flex-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-6 text-center';
 const stepIconWrapClasses =
   'flex w-14 h-14 mx-auto mb-3 items-center justify-center rounded-full bg-blue-100 text-primary';
+
+const summaryClasses =
+  'cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden text-center px-4 sm:px-6 py-10 md:py-14';
+const summaryHeaderClasses = 'flex items-center justify-center gap-2 mb-2';
 
 const individualPackages = [
   'GPO Documentation & Cleanup',
@@ -39,309 +42,367 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <HeroText
-    tagline="Pricing"
-    title="Project-Based Engagements"
-    subtitle="Scoped projects with a defined timeline and fixed pricing. Engagements typically range from $3,000 for a focused assessment to $30,000+ for full hybrid modernization — an agreed-upon price is always provided before any work begins."
-  />
-
-  <Features3
-    tagline="What Determines Pricing"
-    title="Every Environment Is Different"
-    subtitle="These are the main factors that shape a quote — the Assessment below is what lets us turn them into a fixed number."
-    columns={4}
-    items={[
-      {
-        title: 'Environment size',
-        description: 'Number of devices, users, and sites in scope.',
-        icon: 'tabler:devices',
-      },
-      {
-        title: 'Complexity',
-        description: 'Hybrid AD/Entra setups, legacy policies, and existing tooling.',
-        icon: 'tabler:sitemap',
-      },
-      {
-        title: 'Security & compliance',
-        description: 'CIS benchmarks, regulatory requirements, and hardening depth.',
-        icon: 'tabler:shield-lock',
-      },
-      {
-        title: 'Timeline',
-        description: 'How quickly you need the engagement completed.',
-        icon: 'tabler:clock',
-      },
-    ]}
-  />
-
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
-    <div class="text-center mb-10">
-      <p class="text-base text-primary font-bold tracking-wide uppercase">Our Process</p>
-      <h2 class="text-3xl md:text-4xl font-bold font-heading">How a Conversation Becomes a Project</h2>
-    </div>
-
-    <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 mb-10">
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:phone" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Discovery Call</h3>
-        <p class="text-sm text-muted dark:text-slate-400">A free, no-commitment conversation about your goals.</p>
-      </div>
-
-      <div class="flex items-center justify-center flex-none">
-        <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
-        <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
-      </div>
-
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:search" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Assessment</h3>
-        <p class="text-sm text-muted dark:text-slate-400">A 1-day, fixed-price review of your infrastructure.</p>
-      </div>
-
-      <div class="flex items-center justify-center flex-none">
-        <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
-        <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
-      </div>
-
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:file-text" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Scoped Proposal</h3>
-        <p class="text-sm text-muted dark:text-slate-400">
-          A clear, fixed-price proposal — no surprises. Maps to one of the packages below.
+  <div class="max-w-7xl mx-auto divide-y divide-gray-200 dark:divide-gray-700 border-y border-gray-200 dark:border-gray-700">
+    <details name="pricing-section" class="group">
+      <summary class={summaryClasses}>
+        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">Pricing</p>
+        <div class={summaryHeaderClasses}>
+          <h2 class="text-3xl md:text-4xl font-bold font-heading dark:text-gray-200">Project-Based Engagements</h2>
+          <Icon
+            name="tabler:chevron-down"
+            class="w-6 h-6 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+          />
+        </div>
+        <p class="text-lg text-muted dark:text-slate-300 max-w-3xl mx-auto">
+          Scoped projects with a defined timeline and fixed pricing. An agreed-upon price is always provided before
+          any work begins.
         </p>
-      </div>
+      </summary>
 
-      <div class="flex items-center justify-center flex-none">
-        <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
-        <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
-      </div>
+      <div class="pb-12 md:pb-16">
+        <Features3
+          tagline="What Determines Pricing"
+          title="Every Environment Is Different"
+          subtitle="These are the main factors that shape a quote — the Assessment below is what lets us turn them into a fixed number."
+          columns={4}
+          items={[
+            {
+              title: 'Environment size',
+              description: 'Number of devices, users, and sites in scope.',
+              icon: 'tabler:devices',
+            },
+            {
+              title: 'Complexity',
+              description: 'Hybrid AD/Entra setups, legacy policies, and existing tooling.',
+              icon: 'tabler:sitemap',
+            },
+            {
+              title: 'Security & compliance',
+              description: 'CIS benchmarks, regulatory requirements, and hardening depth.',
+              icon: 'tabler:shield-lock',
+            },
+            {
+              title: 'Timeline',
+              description: 'How quickly you need the engagement completed.',
+              icon: 'tabler:clock',
+            },
+          ]}
+        />
 
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:check" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Implementation</h3>
-        <p class="text-sm text-muted dark:text-slate-400">We build it, document it, and hand it off.</p>
-      </div>
-    </div>
-  </div>
-
-  <Prices
-    prices={[
-      {
-        title: 'Essentials',
-        subtitle: 'Group Policy modernization',
-        price: '8,000',
-        period: 'starting at',
-        items: [
-          { description: 'GPO documentation & cleanup' },
-          { description: 'Login time optimization' },
-          { description: 'Standardize user-based deployments' },
-          { description: 'CIS benchmark implementation' },
-          { description: 'Legacy policy remediation' },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '/contact',
-        },
-      },
-      {
-        title: 'Growth',
-        subtitle: 'Full cloud endpoint management',
-        price: '20,000',
-        period: 'starting at',
-        items: [
-          { description: 'Microsoft Intune setup & policies' },
-          { description: 'Entra ID configuration' },
-          { description: 'Autopilot deployment' },
-          { description: 'Endpoint security hardening' },
-          { description: 'BitLocker, LAPS, WHfB' },
-          { description: 'Defender for Endpoint' },
-          { description: 'CIS benchmarks (all platforms)' },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '/contact',
-        },
-        hasRibbon: true,
-        ribbonTitle: 'Most Popular',
-      },
-      {
-        title: 'Enterprise',
-        subtitle: 'Complete hybrid modernization',
-        price: '30,000',
-        period: 'starting at',
-        items: [
-          { description: 'Everything in Growth' },
-          { description: 'Group Policy optimization' },
-          { description: 'Hybrid identity setup' },
-          { description: 'Mac Platform SSO' },
-          { description: 'Cross-platform management' },
-          { description: 'Full documentation & handoff' },
-        ],
-        callToAction: {
-          text: 'Book a call',
-          href: '/contact',
-        },
-      },
-    ]}
-  />
-
-  <HeroText
-    tagline="A La Carte"
-    title="Individual Packages"
-    subtitle="Just need one piece of a larger engagement? Every component of the packages above is also available on its own."
-  />
-
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {
-        individualPackages.map((item) => (
-          <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-4 flex items-center justify-between gap-4">
-            <span class="font-medium">{item}</span>
-            <span class="text-right whitespace-nowrap">
-              <span class="font-bold text-primary">$2,500</span>
-              <span class="block text-xs text-muted dark:text-slate-400">starting at</span>
-            </span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+          <div class="text-center mb-10">
+            <p class="text-base text-primary font-bold tracking-wide uppercase">Our Process</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-heading">How a Conversation Becomes a Project</h2>
           </div>
-        ))
-      }
-    </div>
-    <div class="text-center mt-8">
-      <Button variant="primary" text="Get started" href="/contact" />
-    </div>
+
+          <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 mb-10">
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:phone" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Discovery Call</h3>
+              <p class="text-sm text-muted dark:text-slate-400">A free, no-commitment conversation about your goals.</p>
+            </div>
+
+            <div class="flex items-center justify-center flex-none">
+              <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
+              <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
+            </div>
+
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:search" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Assessment</h3>
+              <p class="text-sm text-muted dark:text-slate-400">A 1-day, fixed-price review of your infrastructure.</p>
+            </div>
+
+            <div class="flex items-center justify-center flex-none">
+              <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
+              <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
+            </div>
+
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:file-text" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Scoped Proposal</h3>
+              <p class="text-sm text-muted dark:text-slate-400">
+                A clear, fixed-price proposal — no surprises. Maps to one of the packages below.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-center flex-none">
+              <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
+              <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
+            </div>
+
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:check" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Implementation</h3>
+              <p class="text-sm text-muted dark:text-slate-400">We build it, document it, and hand it off.</p>
+            </div>
+          </div>
+        </div>
+
+        <Prices
+          prices={[
+            {
+              title: 'Essentials',
+              subtitle: 'Group Policy modernization',
+              price: '8,000',
+              period: 'starting at',
+              items: [
+                { description: 'GPO documentation & cleanup' },
+                { description: 'Login time optimization' },
+                { description: 'Standardize user-based deployments' },
+                { description: 'CIS benchmark implementation' },
+                { description: 'Legacy policy remediation' },
+              ],
+              callToAction: {
+                text: 'Get started',
+                href: '/contact',
+              },
+            },
+            {
+              title: 'Growth',
+              subtitle: 'Full cloud endpoint management',
+              price: '20,000',
+              period: 'starting at',
+              items: [
+                { description: 'Microsoft Intune setup & policies' },
+                { description: 'Entra ID configuration' },
+                { description: 'Autopilot deployment' },
+                { description: 'Endpoint security hardening' },
+                { description: 'BitLocker, LAPS, WHfB' },
+                { description: 'Defender for Endpoint' },
+                { description: 'CIS benchmarks (all platforms)' },
+              ],
+              callToAction: {
+                text: 'Get started',
+                href: '/contact',
+              },
+              hasRibbon: true,
+              ribbonTitle: 'Most Popular',
+            },
+            {
+              title: 'Enterprise',
+              subtitle: 'Complete hybrid modernization',
+              price: '30,000',
+              period: 'starting at',
+              items: [
+                { description: 'Everything in Growth' },
+                { description: 'Group Policy optimization' },
+                { description: 'Hybrid identity setup' },
+                { description: 'Mac Platform SSO' },
+                { description: 'Cross-platform management' },
+                { description: 'Full documentation & handoff' },
+              ],
+              callToAction: {
+                text: 'Book a call',
+                href: '/contact',
+              },
+            },
+          ]}
+        />
+      </div>
+    </details>
+
+    <details name="pricing-section" class="group">
+      <summary class={summaryClasses}>
+        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">A La Carte</p>
+        <div class={summaryHeaderClasses}>
+          <h2 class="text-3xl md:text-4xl font-bold font-heading dark:text-gray-200">Individual Packages</h2>
+          <Icon
+            name="tabler:chevron-down"
+            class="w-6 h-6 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+          />
+        </div>
+        <p class="text-lg text-muted dark:text-slate-300 max-w-3xl mx-auto">
+          Just need one piece of a larger engagement? Every component of the packages above is also available on its
+          own.
+        </p>
+      </summary>
+
+      <div class="pb-12 md:pb-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {
+              individualPackages.map((item) => (
+                <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-4 flex items-center justify-between gap-4">
+                  <span class="font-medium">{item}</span>
+                  <span class="text-right whitespace-nowrap">
+                    <span class="font-bold text-primary">$2,500</span>
+                    <span class="block text-xs text-muted dark:text-slate-400">starting at</span>
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="text-center mt-8">
+            <Button variant="primary" text="Get started" href="/contact" />
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="pricing-section" class="group">
+      <summary class={summaryClasses}>
+        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">
+          Managed Services
+        </p>
+        <div class={summaryHeaderClasses}>
+          <h2 class="text-3xl md:text-4xl font-bold font-heading dark:text-gray-200">Monthly Retainer Packages</h2>
+          <Icon
+            name="tabler:chevron-down"
+            class="w-6 h-6 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+          />
+        </div>
+        <p class="text-lg text-muted dark:text-slate-300 max-w-3xl mx-auto">
+          Ongoing management of your endpoint environment. Weekly evaluations, policy updates, and enhancement
+          requests included.
+        </p>
+      </summary>
+
+      <div class="pb-12 md:pb-16">
+        <Prices
+          prices={[
+            {
+              title: 'Group Policy',
+              subtitle: 'GPO management',
+              price: '2,000',
+              period: 'per month',
+              items: [
+                { description: 'Weekly GPO evaluation' },
+                { description: 'Policy enhancement requests' },
+                { description: 'New policy deployments' },
+              ],
+              callToAction: {
+                text: 'Get started',
+                href: '/contact',
+              },
+            },
+            {
+              title: 'Intune + Entra',
+              subtitle: 'Cloud endpoint management',
+              price: '5,000',
+              period: 'per month',
+              items: [
+                { description: 'Weekly Intune evaluation' },
+                { description: 'Entra ID management' },
+                { description: 'Policy updates & enhancements' },
+                { description: 'New device onboarding support' },
+              ],
+              callToAction: {
+                text: 'Get started',
+                href: '/contact',
+              },
+              hasRibbon: true,
+              ribbonTitle: 'Popular',
+            },
+            {
+              title: 'Full Stack',
+              subtitle: 'Everything managed',
+              price: '10,000',
+              period: 'per month',
+              items: [
+                { description: 'Group Policy management' },
+                { description: 'Intune + Entra ID management' },
+                { description: 'Endpoint security oversight' },
+                { description: 'Priority support' },
+                { description: 'All enhancement requests' },
+              ],
+              callToAction: {
+                text: 'Book a call',
+                href: '/contact',
+              },
+            },
+          ]}
+        />
+      </div>
+    </details>
+
+    <details name="pricing-section" class="group">
+      <summary class={summaryClasses}>
+        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">Ad-Hoc Work</p>
+        <div class={summaryHeaderClasses}>
+          <h2 class="text-3xl md:text-4xl font-bold font-heading dark:text-gray-200">Hourly-Rate Engagements</h2>
+          <Icon
+            name="tabler:chevron-down"
+            class="w-6 h-6 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+          />
+        </div>
+        <p class="text-lg text-muted dark:text-slate-300 max-w-3xl mx-auto">
+          For work that's best scoped by you as it comes up — quick fixes, small changes, or troubleshooting that
+          doesn't need a full proposal.
+        </p>
+      </summary>
+
+      <div class="pb-12 md:pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 mb-12 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+          <div class="flex flex-col md:flex-row items-stretch justify-center gap-4">
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:phone" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Discovery Call</h3>
+              <p class="text-sm text-muted dark:text-slate-400">Tell us what needs to get done.</p>
+            </div>
+
+            <div class="flex items-center justify-center flex-none">
+              <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
+              <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
+            </div>
+
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:clock" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Time & Proposal Quote</h3>
+              <p class="text-sm text-muted dark:text-slate-400">
+                We estimate the hours involved and send a quote before starting.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-center flex-none">
+              <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
+              <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
+            </div>
+
+            <div class={stepCardClasses}>
+              <span class={stepIconWrapClasses}>
+                <Icon name="tabler:check" class="w-6 h-6" />
+              </span>
+              <h3 class="font-semibold mb-1">Implementation</h3>
+              <p class="text-sm text-muted dark:text-slate-400">We complete the work and bill for the hours spent.</p>
+            </div>
+          </div>
+        </div>
+
+        <Prices
+          prices={[
+            {
+              title: 'Hourly',
+              subtitle: 'Ad-hoc requests',
+              price: '300',
+              period: 'per hour, 3-hour minimum',
+              items: [
+                { description: 'One-off fixes & troubleshooting' },
+                { description: 'Small policy or configuration changes' },
+                { description: 'Billed in 1-hour increments after the minimum' },
+              ],
+              callToAction: {
+                text: 'Get started',
+                href: '/contact',
+              },
+            },
+          ]}
+        />
+      </div>
+    </details>
   </div>
-
-  <HeroText
-    tagline="Managed Services"
-    title="Monthly Retainer Packages"
-    subtitle="Ongoing management of your endpoint environment. Weekly evaluations, policy updates, and enhancement requests included."
-  />
-
-  <Prices
-    prices={[
-      {
-        title: 'Group Policy',
-        subtitle: 'GPO management',
-        price: '2,000',
-        period: 'per month',
-        items: [
-          { description: 'Weekly GPO evaluation' },
-          { description: 'Policy enhancement requests' },
-          { description: 'New policy deployments' },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '/contact',
-        },
-      },
-      {
-        title: 'Intune + Entra',
-        subtitle: 'Cloud endpoint management',
-        price: '5,000',
-        period: 'per month',
-        items: [
-          { description: 'Weekly Intune evaluation' },
-          { description: 'Entra ID management' },
-          { description: 'Policy updates & enhancements' },
-          { description: 'New device onboarding support' },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '/contact',
-        },
-        hasRibbon: true,
-        ribbonTitle: 'Popular',
-      },
-      {
-        title: 'Full Stack',
-        subtitle: 'Everything managed',
-        price: '10,000',
-        period: 'per month',
-        items: [
-          { description: 'Group Policy management' },
-          { description: 'Intune + Entra ID management' },
-          { description: 'Endpoint security oversight' },
-          { description: 'Priority support' },
-          { description: 'All enhancement requests' },
-        ],
-        callToAction: {
-          text: 'Book a call',
-          href: '/contact',
-        },
-      },
-    ]}
-  />
-
-  <HeroText
-    tagline="Ad-Hoc Work"
-    title="Hourly-Rate Engagements"
-    subtitle="For work that's best scoped by you as it comes up — quick fixes, small changes, or troubleshooting that doesn't need a full proposal."
-  />
-
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 mb-12 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
-    <div class="flex flex-col md:flex-row items-stretch justify-center gap-4">
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:phone" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Discovery Call</h3>
-        <p class="text-sm text-muted dark:text-slate-400">Tell us what needs to get done.</p>
-      </div>
-
-      <div class="flex items-center justify-center flex-none">
-        <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
-        <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
-      </div>
-
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:clock" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Time & Proposal Quote</h3>
-        <p class="text-sm text-muted dark:text-slate-400">We estimate the hours involved and send a quote before starting.</p>
-      </div>
-
-      <div class="flex items-center justify-center flex-none">
-        <Icon name="tabler:chevron-right" class="hidden md:block w-6 h-6 text-primary" />
-        <Icon name="tabler:chevron-down" class="md:hidden w-6 h-6 text-primary" />
-      </div>
-
-      <div class={stepCardClasses}>
-        <span class={stepIconWrapClasses}>
-          <Icon name="tabler:check" class="w-6 h-6" />
-        </span>
-        <h3 class="font-semibold mb-1">Implementation</h3>
-        <p class="text-sm text-muted dark:text-slate-400">We complete the work and bill for the hours spent.</p>
-      </div>
-    </div>
-  </div>
-
-  <Prices
-    prices={[
-      {
-        title: 'Hourly',
-        subtitle: 'Ad-hoc requests',
-        price: '300',
-        period: 'per hour, 3-hour minimum',
-        items: [
-          { description: 'One-off fixes & troubleshooting' },
-          { description: 'Small policy or configuration changes' },
-          { description: 'Billed in 1-hour increments after the minimum' },
-        ],
-        callToAction: {
-          text: 'Get started',
-          href: '/contact',
-        },
-      },
-    ]}
-  />
 
   <FAQs
     title="Pricing FAQs"
