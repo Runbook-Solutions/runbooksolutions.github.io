@@ -4,17 +4,53 @@ This file explains how to update `pricing.astro` without needing to know Astro.
 It is **not built into the site** — it's just documentation, kept next to the
 page it describes.
 
-The page, top to bottom:
+The page is 4 collapsible sections (collapsed by default, one open at a
+time), followed by FAQs and a final call-to-action:
 
-1. Hero intro
-2. "What Determines Pricing" (4 factors)
-3. "Our Process" (Discovery Call → Assessment → Scoped Proposal → Implementation)
-4. Project Tiers (Essentials / Growth / Enterprise)
-5. Individual Packages (a la carte, $2,500 starting at)
-6. Monthly Retainer Packages
-7. Ad-Hoc / Hourly-Rate Engagements
-8. FAQs
-9. Final call-to-action
+1. **Project-Based Engagements** — "What Determines Pricing" (4 factors) →
+   "Our Process" (Discovery Call → Assessment → Scoped Proposal →
+   Implementation) → Project Tiers (Group Policy Optimization / Hybrid
+   Configuration / Intune Security Hardening / Cloud Management)
+2. **Individual Packages** — a la carte, grouped by category, one price per
+   item
+3. **Monthly Retainer Packages**
+4. **Ad-Hoc / Hourly-Rate Engagements** — 3-step flow → Hourly rate
+5. Pricing FAQs
+6. Final call-to-action
+
+## How the collapsible sections work
+
+Each of the 4 numbered sections above is wrapped in a native HTML
+`<details name="pricing-section">...</details>` element:
+
+```html
+<details name="pricing-section" class="group">
+  <summary class={summaryClasses}>
+    <p ...>Pricing</p>                      <!-- tagline -->
+    <div class={summaryHeaderClasses}>
+      <h2 ...>Project-Based Engagements</h2> <!-- title -->
+      <Icon name="tabler:chevron-down" ... />
+    </div>
+    <p ...>Scoped projects with a defined timeline...</p> <!-- description -->
+  </summary>
+
+  <div class="pb-12 md:pb-16">
+    <!-- everything that shows when expanded -->
+  </div>
+</details>
+```
+
+- Because all 4 `<details>` share `name="pricing-section"`, opening one
+  automatically closes whichever other one was open. This is a browser
+  feature, not JavaScript — no code to maintain.
+- **To edit a section's collapsed text:** edit the three lines inside
+  `<summary>` — the tagline `<p>`, the `<h2>` title, and the description `<p>`.
+- **To add a 5th collapsible section:** copy an entire `<details
+  name="pricing-section" class="group">...</details>` block and edit its
+  `<summary>` and body content. It will automatically join the accordion
+  group (auto-closing the others) because of the shared `name`.
+- **To make a section open by default:** add the `open` attribute to its
+  `<details>` tag, e.g. `<details name="pricing-section" class="group" open>`.
 
 ## Editing a price tier (Project Tiers, Retainers, Hourly)
 
@@ -23,12 +59,12 @@ object in the array:
 
 ```js
 {
-  title: 'Essentials',              // card heading
-  subtitle: 'Group Policy modernization', // one-line description under the heading
-  price: '8,000',                   // no "$" — it's added automatically
-  period: 'starting at',            // text under the price, e.g. "starting at", "per month", "one-time"
+  title: 'Group Policy Optimization', // card heading
+  subtitle: 'Standardization, optimization, and cleanup of Group Policy.', // one-line description
+  price: '8,000',                    // no "$" — it's added automatically
+  period: 'starting at',             // text under the price, e.g. "starting at", "per month", "one-time"
   items: [
-    { description: 'GPO documentation & cleanup' },  // one bullet per line item
+    { description: 'Login time optimization' }, // one bullet per line item
   ],
   callToAction: {
     text: 'Get started',            // button label
@@ -50,29 +86,47 @@ object in the array:
 - **To change a bullet point:** edit the `description` text inside `items`.
 - **Free items:** set `price: 'Free'` (exact word, any case) and the "$" sign
   is automatically hidden — see `src/components/widgets/Pricing.astro`.
+- **Watch your commas:** every `{ description: '...' }` in an `items` array
+  needs a comma after it *except* possibly the last one. A missing comma or
+  an unclosed quote will fail the whole build (see "If the build breaks"
+  below) — this is the most common mistake when hand-editing tiers.
 
 ## Editing "Individual Packages" (the a la carte grid)
 
-This section is *not* the `<Prices>` component — it's a plain list of names.
-At the top of `pricing.astro`, find:
+This section is grouped by category. At the top of `pricing.astro`, find:
 
 ```js
 const individualPackages = [
-  'GPO Documentation & Cleanup',
-  'Login Time Optimization',
+  {
+    category: 'Group Policy Optimization', // category heading + icon shown above its cards
+    icon: 'tabler:settings',
+    items: [
+      { name: 'Login Time Optimization', price: '2,500' }, // one card per item
+      { name: 'Deduplication of Policies', price: '2,500' },
+      ...
+    ],
+  },
+  {
+    category: 'Hybrid Configuration',
+    icon: 'tabler:transfer',
+    items: [ ... ],
+  },
   ...
 ];
 ```
 
-- **To add one:** add a new string to the array.
-- **To remove one:** delete its string from the array.
-- **To rename one:** edit the string directly.
-- **To change the flat price ($2,500 starting at):** that text is hardcoded
-  in the markup, not the array. Search this file for `$2,500` — it appears
-  once in the `individualPackages.map(...)` block. Change it there.
-  (If packages should ever have different prices, `individualPackages` would
-  need to become an array of `{ name, price }` objects instead of strings —
-  ask for this to be restructured rather than hacking it in.)
+- **To change a package's price:** edit its `price` value (no `$` — that's
+  added automatically). Every package can have its own price.
+- **To remove a package:** delete its `{ name: ..., price: ... }` line.
+- **To rename a package:** edit its `name` value.
+- **To add a package:** add a new `{ name: '...', price: '...' }` line to the
+  relevant category's `items` array.
+- **To add/remove/rename a whole category:** add, delete, or edit an entire
+  `{ category: '...', icon: '...', items: [...] }` block. Categories display
+  in the order they appear in the array.
+- **To change a category's icon:** change the `icon: 'tabler:...'` value.
+  Browse available icons at https://tabler.io/icons — use the kebab-case
+  name shown there prefixed with `tabler:`.
 
 ## Editing "Our Process" / the Ad-Hoc flow (the arrow-connected cards)
 
@@ -102,9 +156,8 @@ followed by an arrow block:
 ```
 
 - **To edit a step's text:** change the `<h3>` (title) or `<p>` (description).
-- **To change a step's icon:** change the `name="tabler:..."` value. Browse
-  available icons at https://tabler.io/icons — use the kebab-case name shown
-  there prefixed with `tabler:`.
+- **To change a step's icon:** change the `name="tabler:..."` value (same
+  icon browser as above).
 - **To add a step:** copy one card block + one arrow block, and paste them
   in sequence (card, arrow, card, arrow, card...). Make sure the **last**
   step in the row has no trailing arrow after it.
@@ -124,6 +177,18 @@ followed by an arrow block:
 ```
 
 Add, remove, or edit entries the same way as price tiers above.
+
+## If the build breaks
+
+If `npm run dev` stops showing your changes, or `npm run build` errors out,
+it almost always means a typo broke the JavaScript inside the frontmatter
+(the `---` fenced block at the top of the file, or any `{[ ... ]}` prop).
+Common culprits:
+- a missing comma between `{ ... }` entries in an array
+- a string missing its closing quote
+
+The error message from `npm run build` will point at a line number — check
+that line and the ones just before it for a stray missing comma or quote.
 
 ## After making changes
 
