@@ -17,23 +17,42 @@ const summaryClasses =
 const summaryHeaderClasses = 'flex items-center justify-center gap-2 mb-2';
 
 const individualPackages = [
-  'GPO Documentation & Cleanup',
-  'Login Time Optimization',
-  'Standardized User-Based Deployments',
-  'CIS Benchmark Implementation (Windows)',
-  'Legacy Policy Remediation',
-  'Microsoft Intune Setup & Policies',
-  'Entra ID Configuration',
-  'Autopilot Deployment',
-  'Endpoint Security Hardening',
-  'BitLocker, LAPS & Windows Hello for Business',
-  'Defender for Endpoint',
-  'CIS Benchmarks (All Platforms)',
-  'Group Policy Optimization',
-  'Hybrid Identity Setup',
-  'Mac Platform SSO',
-  'Cross-Platform Management',
-  'Full Documentation & Handoff',
+  {
+    category: 'Group Policy Optimization',
+    icon: 'tabler:settings',
+    items: [
+      { name: 'Login Time Optimization', price: '4,000' },
+      { name: 'Policy Deduplication', price: '2,500' },
+      { name: 'Legacy Policy Remediation', price: '3,000' },
+    ],
+  },
+  {
+    category: 'Hybrid Configuration',
+    icon: 'tabler:transfer',
+    items: [
+      { name: 'Initial Setup and Configuration of Microsoft Intune', price: '4,000' },
+      { name: 'Microsoft Entra Connect Sync Onboarding of Active Directory Workstations', price: '2,500' },
+      { name: 'Transition Existing Policies from Group Policy to Microsoft Intune', price: '4,000' },
+    ],
+  },
+  {
+    category: 'Intune Security Hardening',
+    icon: 'tabler:shield-lock',
+    items: [
+      { name: 'Implementation of CIS Microsoft Intune for Windows 11/10 Benchmark', price: '10,000' },
+      { name: 'Onboard Existing Devices to Defender for Endpoint', price: '5,000' },
+      { name: 'Implementation of Windows Hello for Business, Windows LAPS, and Microsoft Bitlocker', price: '5,000' },
+    ],
+  },
+  {
+    category: 'Cloud Management',
+    icon: 'tabler:cloud-computing',
+    items: [
+      { name: 'Windows Autopilot Configuration and Rollout', price: '5,000' },
+      { name: 'Apple Business Manager Configuration and Onboarding', price: '4,000' },
+      { name: 'Samsung Knox Configuration and Onboarding', price: '4,000' },
+    ],
+  },
 ];
 
 const metadata = {
@@ -209,7 +228,9 @@ const metadata = {
               period: 'starting at',
               items: [
                 { description: 'Configuration of Microsoft Intune following industry best practices' },
-                { description: 'Windows Autopilot configuration and rollout' },
+                { description: 'Windows Autopilot configuration and rollout of Windows devices' },
+                { description: 'Apple Business Manager configuration and rollout of Apple devices' },
+                { description: 'Samsung Knox configuration and rollout of Android devices' },
                 { description: 'Everything in Intune Security Hardening package' },
                 { description: 'Full documentation & handoff' },
               ],
@@ -241,20 +262,32 @@ const metadata = {
 
       <div class="pb-12 md:pb-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="space-y-10">
             {
-              individualPackages.map((item) => (
-                <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-4 flex items-center justify-between gap-4">
-                  <span class="font-medium">{item}</span>
-                  <span class="text-right whitespace-nowrap">
-                    <span class="font-bold text-primary">$2,500</span>
-                    <span class="block text-xs text-muted dark:text-slate-400">starting at</span>
-                  </span>
+              individualPackages.map((group) => (
+                <div>
+                  <div class="flex flex-col items-center text-center mb-4">
+                    <span class="flex w-12 h-12 mb-2 items-center justify-center rounded-full bg-blue-100 text-primary">
+                      <Icon name={group.icon} class="w-6 h-6" />
+                    </span>
+                    <h3 class="text-xl font-bold font-heading">{group.category}</h3>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {group.items.map((item) => (
+                      <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-4 flex items-center justify-between gap-4">
+                        <span class="font-medium">{item.name}</span>
+                        <span class="text-right whitespace-nowrap">
+                          <span class="font-bold text-primary">${item.price}</span>
+                          <span class="block text-xs text-muted dark:text-slate-400">starting at</span>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))
             }
           </div>
-          <div class="text-center mt-8">
+          <div class="text-center mt-10">
             <Button variant="primary" text="Get started" href="/contact" />
           </div>
         </div>
