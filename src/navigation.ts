@@ -3,12 +3,12 @@ import { getPermalink, getBlogPermalink } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Solutions',
-      href: getPermalink('/solutions'),
-    },
-    {
       text: 'About',
       href: getPermalink('/about'),
+    },
+    {
+      text: 'Solutions',
+      href: getPermalink('/solutions'),
     },
     {
       text: 'Blog',
