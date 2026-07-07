@@ -126,6 +126,7 @@ export interface Item {
 
 export interface Price {
   title?: string;
+  icon?: string;
   subtitle?: string;
   description?: string;
   price?: number | string;
@@ -205,6 +206,7 @@ export interface Stats extends Omit<Headline, 'classes'>, Widget {
 
 export interface Pricing extends Omit<Headline, 'classes'>, Widget {
   prices?: Array<Price>;
+  callToAction?: string | CallToAction;
 }
 
 export interface Testimonials extends Omit<Headline, 'classes'>, Widget {

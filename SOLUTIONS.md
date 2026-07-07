@@ -18,17 +18,32 @@ src/data/solutions/
 ```
 
 The filename (minus `.md`) becomes the page's URL. The landing page at
-`/solutions` automatically shows one card per file, in the order set by each
-file's `order` field — no code changes needed to add, remove, or reorder a
-card, and there's no marketing copy to edit; the pages are just the data.
+`/solutions` automatically shows one card per file — icon + title only —
+in the order set by each file's `order` field. No code changes needed to
+add, remove, or reorder a landing card.
+
+Each subpage (`/solutions/<file>`) shows: page title + description, then a
+grid of cards (one per tier or category), then a single shared "Get
+started" button at the bottom of the page.
+
+## Card content
+
+Each individual card on a subpage shows **only**: title, an optional
+one-line subtitle, and a bullet list. There is no icon, no price, and no
+button on the card itself — those were deliberately removed to match a
+simple, square-ish card layout. (The `price`/`period`/`cta` fields below
+still exist in the data for future use, but nothing currently displays
+them — the page always shows a single "Get started" button under the
+whole grid instead.)
 
 ## Two content shapes
 
-Every file needs `title`, `icon`, `order`, and (optionally) a one-line
-`description`. Below that, a file has **either** `tiers` **or** `categories`
-— whichever matches how that page prices things.
+Every file needs `title`, `icon` (used only on the `/solutions` landing
+card), `order`, and (optionally) a one-line `description`. Below that, a
+file has **either** `tiers` **or** `categories` — whichever matches how
+that page prices things.
 
-### `tiers` — flat pricing cards (used by Projects, Retainer, Hourly)
+### `tiers` — flat cards (used by Projects, Retainer, Hourly)
 
 ```yaml
 ---
@@ -51,13 +66,12 @@ tiers:
 
 - **To add a tier:** add a new `- title: ...` block under `tiers`.
 - **To remove a tier:** delete its `- title: ...` block.
-- **To change a price:** edit `price` (no `$` — added automatically) or
-  `period` (the text under the price, e.g. `starting at`, `per month`,
-  `one-time`).
+- **To edit the subtitle shown on the card:** edit `subtitle`.
 - **To add/remove a bullet:** add/remove a line under `items`.
-- **Free tiers:** set `price: 'Free'`.
+- `price`, `period`, and `cta` are kept in the data but not currently
+  displayed on the card.
 
-### `categories` — grouped, individually-priced items (used by A La Carte)
+### `categories` — grouped items (used by A La Carte)
 
 ```yaml
 ---
@@ -66,7 +80,6 @@ icon: tabler:list-details
 order: 2
 categories:
   - name: Group Policy Optimization
-    icon: tabler:settings
     items:
       - name: Login Time Optimization
         price: '4,000'
@@ -75,17 +88,20 @@ categories:
 ---
 ```
 
-- **To change a package's price:** edit its `price`.
-- **To add/remove a package:** add/remove an `- name: ... / price: ...` line
-  under a category's `items`.
-- **To add/remove/rename a whole category:** add, delete, or edit an entire
-  `- name: ... / icon: ... / items: [...]` block.
+- Each category becomes its own card, titled with `name`, listing each
+  `item.name` as a bullet (the `price` on each item is kept in the data
+  but not currently displayed).
+- **To add/remove a package:** add/remove an `- name: ... / price: ...`
+  line under a category's `items`.
+- **To add/remove/rename a whole category:** add, delete, or edit an
+  entire `- name: ... / items: [...]` block.
 
 ## Icons
 
-Any `icon:` field takes a Tabler icon name prefixed with `tabler:`. Browse
-available icons at https://tabler.io/icons and use the kebab-case name shown
-there.
+The only icon actually shown on the site is the one at the top level of
+each file (`icon:` right under `title:`) — it's used for that file's card
+on the `/solutions` landing page. Takes a Tabler icon name prefixed with
+`tabler:`; browse available icons at https://tabler.io/icons.
 
 ## YAML formatting notes
 
@@ -93,15 +109,15 @@ YAML is indentation-based, not comma-based — there's no missing-comma or
 unclosed-quote failure mode like the old JavaScript-array version had. The
 two things that do matter:
 
-- **Indentation must be consistent** (use spaces, not tabs; each nested level
-  is 2 spaces further right than its parent).
+- **Indentation must be consistent** (use spaces, not tabs; each nested
+  level is 2 spaces further right than its parent).
 - **Wrap values in quotes** if they contain a comma or colon (e.g.
   `price: '8,000'`) — quoting all string values, as the examples above do,
   is the safest habit.
 
 If something doesn't build, the error from `npm run build` will name the
-file and give a YAML parse error with a line number — much more specific than
-the old JavaScript syntax errors were.
+file and give a YAML parse error with a line number — much more specific
+than the old JavaScript syntax errors were.
 
 ## Adding a brand-new solution page
 
@@ -121,12 +137,13 @@ GitHub Pages automatically on every push to `main`.
 
 The actual page code (not the content) lives in:
 
-- `src/pages/solutions/index.astro` — the landing page (4 cards)
+- `src/pages/solutions/index.astro` — the landing page (icon + title cards)
 - `src/pages/solutions/[slug].astro` — the template shared by all subpages
+- `src/components/widgets/Pricing.astro` — the card grid + shared CTA
+  button used by every subpage
 - `src/content.config.ts` — the schema that validates every `.md` file's
   frontmatter (this is what catches typos like a missing `price` field at
   build time, before the site ever deploys)
 
-You shouldn't need to touch these for routine price/content updates — they
-only need changes if the *shape* of the pages themselves changes (e.g. adding
-a field type beyond `tiers`/`categories`).
+You shouldn't need to touch these for routine content updates — they only
+need changes if the *shape* of the pages themselves changes.
