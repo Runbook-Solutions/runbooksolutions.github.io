@@ -4,8 +4,6 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Prices from '~/components/widgets/Pricing.astro';
-import Button from '~/components/ui/Button.astro';
-import { Icon } from 'astro-icon/components';
 
 export const getStaticPaths = (async () => {
   const entries = await getCollection('solutions');
@@ -31,47 +29,31 @@ const metadata = {
         prices={tiers.map((tier) => ({
           title: tier.title,
           subtitle: tier.subtitle,
-          price: tier.price,
-          period: tier.period,
           items: tier.items.map((description) => ({ description })),
-          callToAction: {
-            text: tier.cta ?? 'Get started',
-            href: '/contact',
-          },
           hasRibbon: !!tier.ribbon,
           ribbonTitle: tier.ribbon,
         }))}
+        callToAction={{
+          text: 'Get started',
+          href: '/contact',
+        }}
       />
     )
   }
 
   {
     categories && (
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12">
-        <div class="space-y-10">
-          {categories.map((group) => (
-            <div>
-              <div class="flex flex-col items-center text-center mb-4">
-                <span class="flex w-12 h-12 mb-2 items-center justify-center rounded-full bg-blue-100 text-primary">
-                  <Icon name={group.icon} class="w-6 h-6" />
-                </span>
-                <h3 class="text-xl font-bold font-heading">{group.name}</h3>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {group.items.map((item) => (
-                  <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-5 py-4 flex items-center justify-between gap-4">
-                    <span class="font-medium">{item.name}</span>
-                    <span class="font-bold text-primary whitespace-nowrap">${item.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div class="text-center mt-10">
-          <Button variant="primary" text="Get started" href="/contact" />
-        </div>
-      </div>
+      <Prices
+        prices={categories.map((group) => ({
+          title: group.name,
+          subtitle: group.subtitle,
+          items: group.items.map((description) => ({ description })),
+        }))}
+        callToAction={{
+          text: 'Get started',
+          href: '/contact',
+        }}
+      />
     )
   }
 </Layout>

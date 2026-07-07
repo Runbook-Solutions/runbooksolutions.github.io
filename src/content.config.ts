@@ -79,7 +79,7 @@ const solutionCollection = defineCollection({
       .array(
         z.object({
           title: z.string(),
-          subtitle: z.string().optional(),
+          subtitle: z.string().nullish(),
           price: z.string(),
           period: z.string(),
           items: z.array(z.string()),
@@ -89,25 +89,30 @@ const solutionCollection = defineCollection({
       )
       .optional(),
 
-    // Categories of individually-priced items (A La Carte)
+    // Categories of individually-listed items (A La Carte)
     categories: z
       .array(
         z.object({
           name: z.string(),
-          icon: z.string(),
-          items: z.array(
-            z.object({
-              name: z.string(),
-              price: z.string(),
-            })
-          ),
+          subtitle: z.string().nullish(),
+          items: z.array(z.string()),
         })
       )
       .optional(),
   }),
 });
 
+const processCollection = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/data/process' }),
+  schema: z.object({
+    order: z.number(),
+    title: z.string(),
+    description: z.string().nullish(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
   solutions: solutionCollection,
+  process: processCollection,
 };
