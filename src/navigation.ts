@@ -4,28 +4,7 @@ export const headerData = {
   links: [
     {
       text: 'Solutions',
-      links: [
-        {
-          text: 'Group Policy',
-          href: getPermalink('/solutions#group-policy'),
-        },
-        {
-          text: 'Microsoft Intune',
-          href: getPermalink('/solutions#intune'),
-        },
-        {
-          text: 'Entra ID',
-          href: getPermalink('/solutions#entra'),
-        },
-        {
-          text: 'Endpoint Security',
-          href: getPermalink('/solutions#endpoint-security'),
-        },
-      ],
-    },
-    {
-      text: 'Pricing',
-      href: getPermalink('/pricing'),
+      href: getPermalink('/solutions'),
     },
     {
       text: 'About',
@@ -44,17 +23,16 @@ export const footerData = {
     {
       title: 'Solutions',
       links: [
-        { text: 'Group Policy', href: getPermalink('/solutions#group-policy') },
-        { text: 'Microsoft Intune', href: getPermalink('/solutions#intune') },
-        { text: 'Entra ID', href: getPermalink('/solutions#entra') },
-        { text: 'Endpoint Security', href: getPermalink('/solutions#endpoint-security') },
+        { text: 'Projects', href: getPermalink('/solutions/projects') },
+        { text: 'A La Carte', href: getPermalink('/solutions/a-la-carte') },
+        { text: 'Retainer', href: getPermalink('/solutions/retainer') },
+        { text: 'Hourly', href: getPermalink('/solutions/hourly') },
       ],
     },
     {
       title: 'Company',
       links: [
         { text: 'About', href: getPermalink('/about') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
         { text: 'Contact', href: getPermalink('/contact') },
         { text: 'Blog', href: getBlogPermalink() },
       ],

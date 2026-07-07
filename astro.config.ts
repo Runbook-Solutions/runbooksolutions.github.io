@@ -27,6 +27,10 @@ export default defineConfig({
   site: 'https://runbooksolutions.com',
   output: 'static',
 
+  redirects: {
+    '/pricing': '/solutions',
+  },
+
   integrations: [
     sitemap(),
     mdx(),

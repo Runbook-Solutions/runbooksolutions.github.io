@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { getPermalink } from '~/utils/permalinks';
+
+const entries = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+
+const metadata = {
+  title: 'Solutions',
+};
+---
+
+<Layout metadata={metadata}>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <h1 class="text-4xl md:text-5xl font-bold font-heading text-center mb-12 dark:text-gray-200">Solutions</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      {
+        entries.map((entry) => (
+          <a
+            href={getPermalink(`/solutions/${entry.id}`)}
+            class="flex flex-col items-center text-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-6 py-10 hover:shadow-lg transition-shadow"
+          >
+            <span class="flex w-16 h-16 items-center justify-center rounded-full bg-blue-100 text-primary">
+              <Icon name={entry.data.icon} class="w-8 h-8" />
+            </span>
+            <span class="text-lg font-semibold font-heading dark:text-gray-200">{entry.data.title}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

@@ -66,6 +66,48 @@ const postCollection = defineCollection({
   }),
 });
 
+const solutionCollection = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/data/solutions' }),
+  schema: z.object({
+    title: z.string(),
+    icon: z.string(),
+    order: z.number(),
+    description: z.string().optional(),
+
+    // Flat pricing tiers (Projects, Retainer, Hourly)
+    tiers: z
+      .array(
+        z.object({
+          title: z.string(),
+          subtitle: z.string().optional(),
+          price: z.string(),
+          period: z.string(),
+          items: z.array(z.string()),
+          ribbon: z.string().optional(),
+          cta: z.string().optional(),
+        })
+      )
+      .optional(),
+
+    // Categories of individually-priced items (A La Carte)
+    categories: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string(),
+          items: z.array(
+            z.object({
+              name: z.string(),
+              price: z.string(),
+            })
+          ),
+        })
+      )
+      .optional(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  solutions: solutionCollection,
 };
