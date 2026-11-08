@@ -107,6 +107,7 @@ const processCollection = defineCollection({
   schema: z.object({
     order: z.number(),
     title: z.string(),
+    icon: z.string(),
     description: z.string().nullish(),
   }),
 });

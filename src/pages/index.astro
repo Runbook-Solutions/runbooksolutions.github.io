@@ -1,12 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Stats from '~/components/widgets/Stats.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import ProcessFlow from '~/components/widgets/ProcessFlow.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const steps = (await getCollection('process')).sort((a, b) => a.data.order - b.data.order);
+
+// Plain text below — edit freely, this is just a string, not structured data.
+const processSubtitle = '';
 
 const metadata = {
   title: 'Runbook Solutions — Modern Endpoint Management Consulting',
@@ -28,7 +34,7 @@ const metadata = {
   >
     <Fragment slot="title">
       Your endpoints.<br />
-      <span class="text-accent dark:text-white">Hardened. Managed. Modern.</span>
+      <span class="text-primary dark:text-white">Hardened. Managed. Modern.</span>
     </Fragment>
 
     <Fragment slot="subtitle">
@@ -78,34 +84,14 @@ const metadata = {
     ]}
   />
 
-  <Steps
+  <ProcessFlow
     title="How we work"
-    items={[
-      {
-        title: 'Step 1: <span class="font-medium">Discovery Call</span>',
-        description:
-          'We learn about your environment, challenges, and goals. No commitment — just a conversation about what modern endpoint management could look like for your organization.',
-        icon: 'tabler:phone',
-      },
-      {
-        title: 'Step 2: <span class="font-medium">Assessment</span>',
-        description:
-          'A 1-day, fixed-price engagement where we review your current infrastructure — Active Directory, Group Policy, Intune readiness, identity setup, and security posture.',
-        icon: 'tabler:search',
-      },
-      {
-        title: 'Step 3: <span class="font-medium">Scoped Proposal</span>',
-        description:
-          'You receive a clear proposal with defined scope, timeline, and pricing. No surprises. An agreed-upon price before any work begins.',
-        icon: 'tabler:file-text',
-      },
-      {
-        title: 'Step 4: <span class="font-medium">Implementation & Handoff</span>',
-        description:
-          'We implement the solution, document everything, and ensure your team is equipped to maintain it going forward.',
-        icon: 'tabler:check',
-      },
-    ]}
+    subtitle={processSubtitle}
+    items={steps.map((step) => ({
+      icon: step.data.icon,
+      title: step.data.title,
+      description: step.data.description,
+    }))}
   />
 
   <FAQs

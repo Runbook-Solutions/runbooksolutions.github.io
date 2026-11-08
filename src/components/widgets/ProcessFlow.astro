@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  items: { icon?: string; title: string; description?: string }[];
+}
+
+const { title, subtitle, items } = Astro.props;
+---
+
+<div class="max-w-md mx-auto px-4 sm:px-6 py-16 md:py-24">
+  {
+    title && (
+      <h2 class:list={['text-3xl md:text-4xl font-bold font-heading text-center dark:text-gray-200', subtitle ? 'mb-4' : 'mb-12']}>
+        {title}
+      </h2>
+    )
+  }
+  {subtitle && <p class="text-lg text-center text-gray-600 dark:text-slate-400 mb-12">{subtitle}</p>}
+  <div class="grid grid-cols-1 gap-3">
+    {
+      items.map((item, index) => (
+        <>
+          <div class="flex flex-col items-center text-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-6 py-10">
+            <span class="flex w-16 h-16 items-center justify-center rounded-full bg-blue-100 text-primary">
+              {item.icon ? (
+                <Icon name={item.icon} class="w-8 h-8" />
+              ) : (
+                <span class="text-2xl font-bold">{index + 1}</span>
+              )}
+            </span>
+            <span class="text-lg font-semibold font-heading dark:text-gray-200">{item.title}</span>
+            {item.description && <p class="text-sm text-gray-600 dark:text-slate-400">{item.description}</p>}
+          </div>
+          {index < items.length - 1 && (
+            <div class="flex justify-center">
+              <Icon name="tabler:chevron-down" class="w-6 h-6 text-primary" />
+            </div>
+          )}
+        </>
+      ))
+    }
+  </div>
+</div>

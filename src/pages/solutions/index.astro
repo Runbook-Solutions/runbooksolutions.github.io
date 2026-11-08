@@ -1,11 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
+import ProcessFlow from '~/components/widgets/ProcessFlow.astro';
 import { Icon } from 'astro-icon/components';
 import { getPermalink } from '~/utils/permalinks';
 
 const entries = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
 const steps = (await getCollection('process')).sort((a, b) => a.data.order - b.data.order);
+
+// Plain text below — edit freely, these are just strings, not structured data.
+const pageSubtitle = '';
+const processSubtitle = '';
 
 const metadata = {
   title: 'Solutions',
@@ -14,7 +19,10 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-    <h1 class="text-4xl md:text-5xl font-bold font-heading text-center mb-12 dark:text-gray-200">Solutions</h1>
+    <h1 class:list={['text-4xl md:text-5xl font-bold font-heading text-center dark:text-gray-200', pageSubtitle ? 'mb-4' : 'mb-12']}>
+      Solutions
+    </h1>
+    {pageSubtitle && <p class="text-lg text-center text-gray-600 dark:text-slate-400 mb-12">{pageSubtitle}</p>}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
       {
         entries.map((entry) => (
@@ -26,35 +34,22 @@ const metadata = {
               <Icon name={entry.data.icon} class="w-8 h-8" />
             </span>
             <span class="text-lg font-semibold font-heading dark:text-gray-200">{entry.data.title}</span>
+            {entry.data.description && (
+              <span class="text-sm text-gray-600 dark:text-slate-400">{entry.data.description}</span>
+            )}
           </a>
         ))
       }
     </div>
   </div>
 
-  <div class="max-w-md mx-auto px-4 sm:px-6 pb-16 md:pb-24">
-    <h2 class="text-3xl md:text-4xl font-bold font-heading text-center mb-12 dark:text-gray-200">Our Process</h2>
-    <div class="grid grid-cols-1 gap-3">
-      {
-        steps.map((step, index) => (
-          <>
-            <div class="flex flex-col items-center text-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow px-6 py-10">
-              <span class="flex w-16 h-16 items-center justify-center rounded-full bg-blue-100 text-primary text-2xl font-bold">
-                {index + 1}
-              </span>
-              <span class="text-lg font-semibold font-heading dark:text-gray-200">{step.data.title}</span>
-              {step.data.description && (
-                <p class="text-sm text-gray-600 dark:text-slate-400">{step.data.description}</p>
-              )}
-            </div>
-            {index < steps.length - 1 && (
-              <div class="flex justify-center">
-                <Icon name="tabler:chevron-down" class="w-6 h-6 text-primary" />
-              </div>
-            )}
-          </>
-        ))
-      }
-    </div>
-  </div>
+  <ProcessFlow
+    title="Our Process"
+    subtitle={processSubtitle}
+    items={steps.map((step) => ({
+      icon: step.data.icon,
+      title: step.data.title,
+      description: step.data.description,
+    }))}
+  />
 </Layout>
